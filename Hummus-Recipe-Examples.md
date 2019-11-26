@@ -33,12 +33,14 @@ Results in the contents of the file, _flow-text.pdf_, looking like :
 
 ![Simple Text Flow](https://github.com/shaehn/hummusRecipe/wiki/images/simple-text-flow.png)
 
-### Movedown and Hilite
+### Movedown, Hilite and BorderRadius
 Following is a more complicated text flow example which produces an enclosed box. It shows how to produce line spacing gaps using the **movedown** interface, change the default hilite background color, font size and text colors.
 
 Think of the **movedown** interface as a way of producing a newline character, setting the next text position to be on the following line starting at the first character position of the line. Without arguments, it assumes the positioning down 1 line (the next line). To produce a blank line between two paragraphs of text, use **movedown(2)**, where the argument specifies the number of lines down the positioning is to occur.
 
 Notice in the example that the **hilite** option can be given a non-boolean argument value to allow the user to change the color and opacity of the applied hilite.
+
+Typically, the text box enclosure is a simple rectangle. With the **borderRadius** option, the enclosure can now be a rounded rectangular border. In general, the simple usage **borderRadius:true** is all that most would want to use. It automatically sets the borderRadius to a value of 5. However, there are other allowable values to control the 'roundness' of the corners. A simple numeric value will set the border radius to that value to be applied to all four corners. Alternatively, one could supply an array value of 4 numbers, one value for each corner indicating unique values for each corner. (Overkill, I am sure, but this feature is using the internal **rectangle** call to provide the drawing mechanism)
 
 ```javascript
 const HummusRecipe = require('hummus-recipe');
@@ -67,3 +69,22 @@ recipe
    .endPage()
    .endPDF();
 ```
+![Enclosed text box](https://github.com/shaehn/hummusRecipe/wiki/images/text-box.png)
+
+### Rotation and Fill still available
+This example shows that the expected rotation and fill color mechanism still work for text boxes created with the 'flow' mechanism.
+
+```javascript
+const HummusRecipe = require('hummus-recipe');
+const recipe = new HummusRecipe('new', 'flow-textbox-rotated.pdf');
+
+recipe
+   .text('We can still handle rotation along',350, 375, 
+        {hilite:{opacity:.9}, rotation:-30, flow:true, 
+        textBox:{padding:5,width:100, textAlign:'center', 
+        style:{stroke:'black', fill:'#9de3f2', borderRadius:true}}})
+   .text('with text background fill coloring, and text centering.', {hilite:false, flow:false})
+   .endPage()
+   .endPDF();
+```
+![Rotated text box](https://github.com/shaehn/hummusRecipe/wiki/images/text-box-rotated.png)
