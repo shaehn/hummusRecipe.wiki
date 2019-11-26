@@ -22,7 +22,7 @@ recipe
 
    .text(lorem.slice(0, 500))
    .text(lorem.slice(500,510), {color:'red', hilite:true})
-   .text(lorem.slice(510),     {color:'green', hilite:false})  // turn hilite off or it will continue
+   .text(lorem.slice(510),     {color:'green', hilite:false})  // turn off or it will continue
    .text('',{flow:false})      // stopping text flow
 
    .text('Simple Text Flow, 3 segments, showing color change and hilite',72,52,{color:'#000000'})
@@ -83,7 +83,8 @@ recipe
         {hilite:{opacity:.9}, rotation:-30, flow:true, 
         textBox:{padding:5,width:100, textAlign:'center', 
         style:{stroke:'black', fill:'#9de3f2', borderRadius:true}}})
-   .text('with text background fill coloring, and text centering.', {hilite:false, flow:false})
+   .text('with text background fill coloring, and text centering.', {hilite:false})
+   .text('', {flow:false});
    .endPage()
    .endPDF();
 ```
