@@ -42,7 +42,7 @@ Results in the following image:
 ![Arc example](https://github.com/shaehn/hummusRecipe/wiki/images/arcs.png)
 
 ### Arc to Sector
-The **-sector:true** option of the interface instructs **arc** to render the arc sector lines, which are the radial lines from each end of the arc to the arc center point.
+The **-sector:true** option of the interface instructs **arc** to render the arc sector lines, which are the radial lines from each end of the arc to the arc center point. The following sample code produces the Sector of Circles picture seen below.
 
 ```javascript
 const HummusRecipe = require('hummus-recipe');
@@ -55,18 +55,26 @@ let r = 50
 
 recipe
     .text('Sectors of Circles', 220, y-r-30, {size:20, bold:true})
+
     .arc(x, y, r, 0, 90, {rotation:0, sector:true})
     .arc(x, y, r, -90, -180, {rotation:0, fill:'red', sector:true})
     .text('showing sector & fill', x-r,y+r+21,txtOps)
+
     .arc(x+120, y, r, 90, -90, {rotation:0})
     .arc(x+120, y, r, 90, 270, {rotation:0, fill:'green', stroke:'default'})
     .text('fill and nofill', x+120-r/2,y+r+21,txtOps)
+
     .arc(x+240, y, r, -140, 120, {sector:true})
     .text('sector: true\ncloses arc\nto centerpoint',x+215,y+r+21,txtOps)
+
     .arc(x+360, y, r, 45, -270, {rotation:0, fill:'def', sector:true})
     .arc(x+363, y+7, r, 45, 90, {rotation:0, fill:'red', sector:true})
     .text('PIZZA anyone?', x+360-20, y+r+21,txtOps)
     .endPage()
     .endPDF;
 ```
-[[images/sector.png|Sector Examples]]
+[[images/sectors.png|Sector Examples]]
+
+Note that when using the **fill** option to color in the arc area, a different outcome will occur when the **sector** option is not used, or set to false. Instead of forming a sector, the fill will occur between the imaginary **chord** line that connects the two endpoints and the arc itself. See below.
+
+[[images/arcfill.png|Arc Fill Examples]]
