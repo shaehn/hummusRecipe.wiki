@@ -1,4 +1,4 @@
-## Shapes
+## Available Shapes
 
 There are a variety of shapes available for drawing purposes. The generic shapes are:
 * arc
