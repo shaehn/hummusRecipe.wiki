@@ -20,12 +20,14 @@ const HummusRecipe = require('hummus-recipe');
 const recipe = new HummusRecipe('new', 'arcs.pdf');
 let txtOps = {color:'#000000', size: 10};
 
-let x = 100
-let y = 100
-let r = 50
+let x = 100;
+let y = 100;
+let r = 50;
 
 recipe
     .createPage('letter')
+    .circle(x, y, 2, {color:'red', width:.5})  // indicate arc center point
+
     .arc(x, y, r, 0, 90)
     .text('0°', x+r+5, y,txtOps)   // label start and ... 
     .text('90°', x, y+r+5,txtOps)  // ... ending angles of arc
@@ -33,7 +35,6 @@ recipe
     .arc(x, y, r, -90, -180)
     .text('-90°', x-15, y-r-13,txtOps)
     .text('-180°', x-r-30, y-10,txtOps)
-    .circle(x, y, 2, {color:'red', width:.5})  // indicate arc center point
     .endPage()
     .endPDF
 ```
@@ -49,9 +50,9 @@ const HummusRecipe = require('hummus-recipe');
 const recipe = new HummusRecipe('new', 'arcs.pdf');
 let txtOps = {color:'#000000', size: 10};
 
-let x = 100
-let y = 100
-let r = 50
+let x = 100;
+let y = 100;
+let r = 50;
 
 recipe
     .text('Sectors of Circles', 220, y-r-30, {size:20, bold:true})
@@ -78,3 +79,40 @@ recipe
 Note that when using the **fill** option to color in the arc area, a different outcome will occur when the **sector** option is not used, or set to false. Instead of forming a sector, the fill will occur between the imaginary **chord** line that connects the two endpoints and the arc itself. See below.
 
 [[images/arcfill.png|Arc Fill Examples]]
+
+## Circle
+
+The circle is a pretty straightforward mechanism. An **(x,y)** coordinate is provided for its center point along with a radius distance.
+
+```javascript
+const HummusRecipe = require('hummus-recipe');
+const recipe = new HummusRecipe('new', 'circle.pdf');
+let x = 100;
+let y = 100;
+let radius = 50;
+recipe
+    .createPage('letter')
+    .circle(x, y, radius)
+    .endPage()
+    .endPDF;
+```
+
+## Ellipse
+
+The only difference between the circle and ellipse interface is there is an additional radius parameter for the ellipse. Note that when both radius values are identical, as expected, a circle is produced.
+
+```javascript
+const HummusRecipe = require('hummus-recipe');
+const recipe = new HummusRecipe('new', 'ellipse.pdf');
+let x  = 200;
+let y  = 100;
+let rx = 40;
+let ry = 97.5;
+recipe
+    .createPage('letter')
+    .ellipse(x, y, rx, ry)
+    .ellipse(x+110, y, rx, rx)   // makes a circle
+    .endPage()
+    .endPDF;
+```
+
