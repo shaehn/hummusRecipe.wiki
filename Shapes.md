@@ -38,4 +38,4 @@ recipe
     .endPage()
     .endPDF
 ```
-![Arc example](wiki/images/arcs.png)
+![Arc example](https://github.com/shaehn/hummusRecipe/wiki/images/arcs.png)
