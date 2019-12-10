@@ -38,4 +38,4 @@ recipe
     .endPage()
     .endPDF
 ```
-![Arc example](./images/arcs.png)
+![Arc example](wiki/images/arcs.png)
