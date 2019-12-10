@@ -11,31 +11,62 @@ There are a variety of shapes available for drawing purposes. The generic shapes
 * star
 * triangle
 
-The following text will give examples of creating the above various shapes.
-
 ## Arc
 
-Here, **arc** refers to the portion of the circumference of a circle. The **(x,y)** coordinates used in the interface represent the center point of the circle on which the arc is produced. The **radius** is the distance from that point to any point on that arc. The final information needed to produce the arc is the angle (in degrees) at which the arc is to start and the angle at which the arc is to stop. Negative angle number specifications represent traveling counter clockwise. Positive angle numbers represent traveling clockwise. (This was done to be consistent with the rotation mechanism in the library) specification.
+Here, **arc** refers to the portion of the circumference of a circle. The **(x,y)** coordinates used in the interface represent the center point of the circle on which the arc is produced. The **radius** is the distance from that point to any point on that arc. The final information needed to produce the arc is the angle (in degrees) at which the arc is to start and the angle at which the arc is to stop. Negative angle number specifications represent traveling counter clockwise. Positive angle numbers represent traveling clockwise. (This was done to be consistent with the rotation mechanism in the library).
 
 ```javascript
 const HummusRecipe = require('hummus-recipe');
 const recipe = new HummusRecipe('new', 'arcs.pdf');
-let x = 120
-let y = 120
-let r = 50
 let txtOps = {color:'#000000', size: 10};
+
+let x = 100
+let y = 100
+let r = 50
 
 recipe
     .createPage('letter')
     .arc(x, y, r, 0, 90)
-    .text('0°', x+r+5, y,txtOps)   // label start and ending positions of arc
-    .text('90°', x, y+r+5,txtOps)
+    .text('0°', x+r+5, y,txtOps)   // label start and ... 
+    .text('90°', x, y+r+5,txtOps)  // ... ending angles of arc
 
     .arc(x, y, r, -90, -180)
     .text('-90°', x-15, y-r-13,txtOps)
     .text('-180°', x-r-30, y-10,txtOps)
-    .circle(x, y, 2, {color:'red', width:.5})  // marks center point
+    .circle(x, y, 2, {color:'red', width:.5})  // indicate arc center point
     .endPage()
     .endPDF
 ```
+Results in the following image:
+
 ![Arc example](https://github.com/shaehn/hummusRecipe/wiki/images/arcs.png)
+
+### Arc to Sector
+The **-sector:true** option of the interface instructs **arc** to render the arc sector lines, which are the radial lines from each end of the arc to the arc center point.
+
+```javascript
+const HummusRecipe = require('hummus-recipe');
+const recipe = new HummusRecipe('new', 'arcs.pdf');
+let txtOps = {color:'#000000', size: 10};
+
+let x = 100
+let y = 100
+let r = 50
+
+recipe
+    .text('Sectors of Circles', 220, y-r-30, {size:20, bold:true})
+    .arc(x, y, r, 0, 90, {rotation:0, sector:true})
+    .arc(x, y, r, -90, -180, {rotation:0, fill:'red', sector:true})
+    .text('showing sector & fill', x-r,y+r+21,txtOps)
+    .arc(x+120, y, r, 90, -90, {rotation:0})
+    .arc(x+120, y, r, 90, 270, {rotation:0, fill:'green', stroke:'default'})
+    .text('fill and nofill', x+120-r/2,y+r+21,txtOps)
+    .arc(x+240, y, r, -140, 120, {sector:true})
+    .text('sector: true\ncloses arc\nto centerpoint',x+215,y+r+21,txtOps)
+    .arc(x+360, y, r, 45, -270, {rotation:0, fill:'def', sector:true})
+    .arc(x+363, y+7, r, 45, 90, {rotation:0, fill:'red', sector:true})
+    .text('PIZZA anyone?', x+360-20, y+r+21,txtOps)
+    .endPage()
+    .endPDF;
+```
+[[images/sector.png|Sector Examples]]
