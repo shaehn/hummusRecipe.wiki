@@ -85,7 +85,7 @@ Periodically, there is a need to advertise, or to point out something in PDF fil
 
 [[images/defaultArrow.png|Default Arrow]]
 
-In the following discussion, use the **Anatomy of an Arrow** diagram as a reference.
+In the following discussion, use the **Anatomy of an Arrow** diagram as a reference. The arrow uses the standard polygon interface to produce its final results.
 
 An arrow consists of 2 components which derive its overall shape; the arrow head and arrow shaft. The options which control those 2 components are named **head** and **shaft**, respectively. Of the two options, the **head** option is the more complictated because it is used to control the shape of the arrow head, which is a special quadrilateral shape known as a **kite**. The general form of the **head** option is an array that consists of the arrow head length (x-axis), arrow head width (y-axis), and the base offset value (x-axis). Both the width and base offset values are optional. The alternate form is a simple number which is assigned to the arrow length. Whenever the width or base offset values are missing, the width is twice the arrow head length and base offset is set to zero.
 
@@ -161,8 +161,8 @@ The shapes produced with this interface are 'N' sided regular polygons. A regula
 The interface uses the standard **(x,y)** coordinate point for positioning and it represents the center of the regular polygon. The next parameter is the radius which is the distance from the center to the vertices of the polygon. Following the radius is the **sides** parameter, which is optional and defaults to 3 when missing.
 
 ```javascript
-const output = path.join(__dirname, 'regularPolygons.pdf');
-const recipe = new HummusRecipe('new', output);
+const HummusRecipe = require('hummus-recipe');
+const recipe = new HummusRecipe('new', 'regularPolygons.pdf');
 const nops = {stroke: "red"}
 recipe
     .createPage('letter')
@@ -186,11 +186,11 @@ Note, at the current radius setting, when the **sides** parameter reaches 50, th
 
 ## Polygon
 
-This is the generic interface which all the other polygon generation interfaces use to produce their final output. Its main parameter is an array, of **(x,y)** coordinates specifying the points to which lines will be drawn. The list of points does not have to resolve into closing the polygon to the first point in the list, the polygon interface will do that for you. (I happened to find it vary tedious to specify points to get simple geometric constructs. That is why I introduced polygon generator functions). The following generates a stylized letter 'M'. Points absconded from the web.
+This is the generic interface which all the other polygon generation interfaces use to produce their final output. Its main parameter is an array, of **(x,y)** coordinates specifying the points to which lines will be drawn. The list of points does not have to resolve into closing the polygon to the first point in the list, the polygon interface will do that for you. (I happened to find it vary tedious to specify points to get simple geometric constructs. That is why I introduced polygon generator functions). The following generates a stylized letter 'M'. Points purposely absconded from the web.
 
 ```javascript
-const output = path.join(__dirname, 'polygon.pdf');
-const recipe = new HummusRecipe('new', output);
+const HummusRecipe = require('hummus-recipe');
+const recipe = new HummusRecipe('new', 'polygon.pdf');
 recipe
     .createPage('letter')
     .polygon([[118, 253],[137, 193],[4, 254]], {fill: "#a32a60",})
@@ -222,8 +222,8 @@ recipe
 Ok, now we get to the boring box interface, also known as the rectangle. It requires an **(x,y)** position point which is the top-left corner of the rectangle. Then the **width** followed by the **height** parameters is all that is needed to finish defining the rectangle. (It may be boring, but a very necessary component in background highlighting of text boxes)
 
 ```javascript
-const output = path.join(__dirname, 'box.pdf');
-const recipe = new HummusRecipe('new', output);
+const HummusRecipe = require('hummus-recipe');
+const recipe = new HummusRecipe('new', 'box.pdf');
 recipe
     .createPage('letter')
     .rectangle(100,200,100,50)
@@ -238,8 +238,8 @@ recipe
 The star interface also makes a regular polygon, except in the form of star shapes. It too uses the generic polygon interface to actually produce the final generated image. Being a regular polygon, it requires the **(x,y)** center point along with a **radius** parameter giving the distance to each star vertex/point. The next parameter is the number of **points** that are desired on the star. The minimum number of points allowed is 5. (This is the default value when the parameter is missing)
 
 ```javascript
-const output = path.join(__dirname, 'star.pdf');
-const recipe = new HummusRecipe('new', output);
+const HummusRecipe = require('hummus-recipe');
+const recipe = new HummusRecipe('new', 'star.pdf');
 recipe
     .createPage('letter')
     .text("Look at\nthem STARS!", 130,320, {size:20,color:'red'})
@@ -256,3 +256,76 @@ recipe
 ```
 
 [[images/stars.png|Star Examples]]
+
+## Triangle
+
+The **triangle** interface is another polygon generator. The required parameters are the **(x,y)** position and a 3 element **traits** array with data used to define the triangle. The call allows the user to define a triangle using three side lengths (SSS), two sides and an inclusive angle (SAS), or two angles and an inclusive side (ASA). The parameter which defines what input traits are being given is called **traitID**. Its value can be 'sss' (side-side-side), 'sas' (side-angle-side where side and angle are sideA, <C, sideB), 'asa' (angle-side-angle where angles and side are <B, sideC, <)), or 'vtx' with 3 (x,y) vertex points. When the **traitsID** is not given, it defaults to 'sss'. Refer to diagram below. It shows the labelled triangle as envisioned by the underlying code. (_**debug:true** labels triangle_). The default positioning for a triangle is at vertex B, with side AB set as the base of the triangle and vertex C at its apex.
+
+```javascript
+const HummusRecipe = require('hummus-recipe');
+const recipe = new HummusRecipe('new', 'triangle.pdf');
+let x = 50;
+let y = 100;
+recipe
+    .createPage('letter')
+    .triangle(x, y, [90,60,80], {width:.5, color:'blue', debug:true})
+    .text('"SSS", (a,b,c)', x+15, y+21, {color:'#000000', size: 10})
+    .endPage()
+    .endPDF();
+```
+
+[[images/triangle-sss.png]]
+
+The data to the **triangle** call is supplied by the **traits** option, which is a three element array. Side value units are in points and angles are in degrees. As mentioned previously, the default position of the triangle is the vertex B set at the given **(x,y)** coordinates. This can be changed using the **position** option. The available position values are:
+
+```
+    'A' - vertex A (right vertex of triangle base), 
+    'B' - vertex B (left vertex of triangle base),  (default)
+    'C' - vertex C (apex of triangle), 
+    'centroid', 
+    'circumcenter', or 
+    'incenter' of the triangle.
+```
+
+The following code shows using the **position**. It is important to note that the position point is also the rotation point. When the position is not explicitly set, the rotation point is the center of the triangle's imaginary bounding box.
+
+```javascript
+const HummusRecipe = require('hummus-recipe');
+const recipe = new HummusRecipe('new', 'trianglePosition.pdf');
+let x = 50;
+let y = 100;
+let txtOps = {color:'#000000', size: 10};
+
+recipe
+    .createPage('letter')
+    .line([[x,50],[x,400]],{color:'#aa',width:.5, opacity:.5})
+    .line([[50,y],[550,y]],{color:'#aa',width:.5, opacity:.5})
+    .triangle(x, y, [40,40,40], {traitID: 'sas', position: 'a', width:.5, color:'blue', debug:true})
+    .text('position: "A"', x+20, y-63, txtOps)
+    .arrow(x+34, y-48, {head:[10,5], shaft: [40,.5], fill: '#000000', rotation: 125, at:'tail'})
+    .triangle(x+100, y, [40,60,40], {traitID: 'sas', position: 'centroid', width:.5, color:'blue', debug:true})
+    .text('position:\n"centroid"', x+80, y+35, txtOps)
+    .triangle(x+200, y, [70,60,50], {traitID: 'sas', position: 'circumcenter', width:.5, color:'blue', debug:true})
+    .text('position:\n"circumcenter"', x+175, y+45, txtOps)
+    .triangle(x+320, y, [70,60,50], {traitID: 'sas', position: 'incenter', width:.5, color:'blue', debug:true})
+    .text('position:\n"incenter"', x+295, y+45, txtOps)
+    .triangle(x+420, y, [70,60,50], {traitID: 'sas', position: 'incenter', rotation:30, width:.5, color:'blue', debug:true})
+    .text('position:\n"incenter"\nrotation:30', x+395, y+45, txtOps);
+
+y = 250;
+recipe
+    .line([[50,y],[550,y]],{color:'#aa',width:.5, opacity:.5})
+    .rectangle(x, y-59, 51,59, {width: 1, rotation:15, color:'green', dash:[3], rotationOrigin:[x+24.5,y-29.5]})
+    .circle(x+24.5,y-29.5, 2, {fill: 'green',width:1})
+    .circle(x, y, 2, {color: 'red', width:.5})
+    .triangle(x, y, [70,60,50], {traitID: 'sss', rotation:15, width:.5, color:'blue'})
+    .text('NOTE: When no position point specified\nrotation occurs around bounding box center,\nnot at the given x,y coordinate.', x+80, y-50, {color:'red'})
+    .text('rotation: 15', x, y+21, txtOps)
+    .endPage()
+    .endPDF();
+```
+[[images/trianglePosition.png|Triangle Positioning]]
+
+There are two mor options, **flipX** and **flipY**, which allow the triangle to change its orientation through its positioning point. **FlipX** has the triangle provide a mirror image of itself around the x-axis, whereas **flipY** does the same around the y-axis.
+
+[[images/triangle-flip.png|Triangle Flip Options]]
