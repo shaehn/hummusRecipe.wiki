@@ -280,7 +280,7 @@ recipe
  
  [[images/triangles.png|Triangles SAS, ASA]]
  
-The data to the **triangle** call is supplied by the **traits** option, which is a three element array. Side value units are in points and angles are in degrees. As mentioned previously, the default position of the triangle is the vertex B set at the given **(x,y)** coordinates. This can be changed using the **position** option. The available position values are:
+The data to the **triangle** call is supplied by the **traits** parameter, which is a three element array. Side value units are in points and angles are in degrees. As mentioned previously, the default position of the triangle is the vertex B set at the given **(x,y)** coordinates. This can be changed using the **position** option. The available position values are:
 
 ```
     'A' - vertex A (right vertex of triangle base), 
