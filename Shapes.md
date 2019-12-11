@@ -274,8 +274,12 @@ recipe
     .endPDF();
 ```
 
-[[images/triangle-sss.png]]
-
+[[images/triangle-sss.png]|Triangle-SSS]
+ 
+ The following picture shows 2 triangles produced using traitID's of 'sas' and 'asa'.
+ 
+ [[images/triangles.png|Triangles SAS, ASA]]
+ 
 The data to the **triangle** call is supplied by the **traits** option, which is a three element array. Side value units are in points and angles are in degrees. As mentioned previously, the default position of the triangle is the vertex B set at the given **(x,y)** coordinates. This can be changed using the **position** option. The available position values are:
 
 ```
@@ -287,7 +291,7 @@ The data to the **triangle** call is supplied by the **traits** option, which is
     'incenter' of the triangle.
 ```
 
-The following code shows using the **position**. It is important to note that the position point is also the rotation point. When the position is not explicitly set, the rotation point is the center of the triangle's imaginary bounding box.
+The following code shows using the **position** option. It is important to note that the position point is also the rotation point. When the position is not explicitly set, the rotation point is the center of the triangle's imaginary bounding box.
 
 ```javascript
 const HummusRecipe = require('hummus-recipe');
