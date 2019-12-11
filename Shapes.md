@@ -274,7 +274,7 @@ recipe
     .endPDF();
 ```
 
-[[images/triangle-sss.png]|Triangle-SSS]
+[[images/triangle-sss.png|Triangle-SSS]]
  
  The following picture shows 2 triangles produced using traitID's of 'sas' and 'asa'.
  
