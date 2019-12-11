@@ -31,7 +31,7 @@ recipe
 ```
 Results in the contents of the file, _flow-text.pdf_, looking like :
 
-![Simple Text Flow](https://github.com/shaehn/hummusRecipe/wiki/images/simple-text-flow.png)
+[[images/simple-text-flow.png|Simple Text Flow]]
 
 ### Movedown, Hilite and BorderRadius
 Following is a more complicated text flow example which produces an enclosed box. It shows how to produce line spacing gaps using the **movedown** interface, change the default hilite background color, font size and text colors.
@@ -69,7 +69,7 @@ recipe
    .endPage()
    .endPDF();
 ```
-![Enclosed text box](https://github.com/shaehn/hummusRecipe/wiki/images/text-box.png)
+[[images/text-box.png|Enclosed text box]]
 
 ### Rotation and Fill still available
 This example shows that the expected rotation and fill color mechanism still work for text boxes created with the 'flow' mechanism.
@@ -88,4 +88,4 @@ recipe
    .endPage()
    .endPDF();
 ```
-![Rotated text box](https://github.com/shaehn/hummusRecipe/wiki/images/text-box-rotated.png)
+[[images/text-box-rotated.png|Rotated text box]]

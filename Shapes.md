@@ -80,6 +80,42 @@ Note that when using the **fill** option to color in the arc area, a different o
 
 [[images/arcfill.png|Arc Fill Examples]]
 
+## Arrow
+Periodically, there is a need to advertise, or to point out something in PDF files that are produced. Thus, the reason for the **arrow** call. In its simplest form, all it needs is **(x,y)** positioning parameters associated with the center of the arrow. That simple call would produce the following arrow shape.
+
+[[images/defaultArrow.png|Default Arrow]]
+
+In the following discussion, use the **Anatomy of an Arrow** diagram as a reference.
+
+An arrow consists of 2 components which derive its overall shape; the arrow head and arrow shaft. The options which control those 2 components are named **head** and **shaft**, respectively. Of the two options, the **head** option is the more complictated because it is used to control the shape of the arrow head, which is a special quadrilateral shape known as a **kite**. The general form of the **head** option is an array that consists of the arrow head length (x-axis), arrow head width (y-axis), and the base offset value (x-axis). Both the width and base offset values are optional. The alternate form is a simple number which is assigned to the arrow length. Whenever the width or base offset values are missing, the width is twice the arrow head length and base offset is set to zero.
+
+```
+    general form  ->    head: [length, width, baseOffset]   (defaults -> [10, 20, 0])
+    simple  form  ->    head: length
+```
+
+The base offset value is what determines the arrow shaping. Its default value of zero produces a triangular shaped arrow head. A negative value produces a _kite_ shape, whereas a positive value produces a _dart_ shape.
+
+[[images/kite.png|Kite Shapes]]
+
+Of course, if you don't want to fuss with the base offset mechanism, there is a **type** option which will give the desired arrow head shapes. The option can take on the following values.
+
+```
+    0, 'triangle'  (default)
+    1, 'dart'
+    2, 'kite'
+```
+
+The **shaft** option also has two forms; a simple number representing the length of the arrow shaft, or a two element array describing the length and width of the arrow shaft. (When the width value is missing, it takes on the same value as the length). Note that the shaft length value is allowed to be zero, which simply produces an arrow head without a shaft.
+
+[[images/arrowAnatomy.png|Arrow Anatomy]]
+
+_Note in the diagram above, that the circumscribed circle is for illustrative purposes and only naturally occurs when the shaft length is equal to the arrow head length, which is a property of the default arrow._
+
+To obtain double headed arrows, set the **double** option to 'true'. To position the arrow at either the head or the tail of the arrow instead of the middle of the shaft, use the **at** option with the obvious values of 'head' or 'tail'. The **at** option can come in handy, especially when rotating the arrows (See Anatomy of an Arrow diagram above.) The picture below illustrates the **(x,y)** position/rotation point with double headed arrows and when using the **at** option.
+
+[[images/arrowPosition.png|Arrow Positioning]]
+
 ## Circle
 
 The circle is a pretty straightforward mechanism. An **(x,y)** coordinate is provided for its center point along with a **radius** distance.
