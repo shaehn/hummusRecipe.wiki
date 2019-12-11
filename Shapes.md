@@ -82,7 +82,7 @@ Note that when using the **fill** option to color in the arc area, a different o
 
 ## Circle
 
-The circle is a pretty straightforward mechanism. An **(x,y)** coordinate is provided for its center point along with a radius distance.
+The circle is a pretty straightforward mechanism. An **(x,y)** coordinate is provided for its center point along with a **radius** distance.
 
 ```javascript
 const HummusRecipe = require('hummus-recipe');
@@ -125,7 +125,7 @@ The shapes produced with this interface are 'N' sided regular polygons. A regula
 The interface uses the standard **(x,y)** coordinate point for positioning and it represents the center of the regular polygon. The next parameter is the radius which is the distance from the center to the vertices of the polygon. Following the radius is the **sides** parameter, which is optional and defaults to 3 when missing.
 
 ```javascript
-const output = path.join(__dirname, 'output/regularPolygons.pdf');
+const output = path.join(__dirname, 'regularPolygons.pdf');
 const recipe = new HummusRecipe('new', output);
 const nops = {stroke: "red"}
 recipe
@@ -142,7 +142,7 @@ The code above produces the following regular polygons; equilateral triangle, sq
 
 [[images/ngon.png|Regular Polygons]]
 
- Note that the bases of the polygons do not align. However, they do align on their centers as can be seen in the following picture (uncomment the **line** interface in the program and add **debug=1** to nops above produces that set of images. The **debug** option makes the center and the circle which encompasses the polygon visible.)
+ Note that the bases of the polygons do not align. However, they do align on their centers as can be seen in the following picture (uncomment the **line** interface in the program and add **debug=1** to _nops_ above produces that set of images. The **debug** option makes the center and the circle which encompasses the polygon visible.)
 
 [[images/ngon-debug.png|Regular Polygons]]
 
@@ -153,7 +153,7 @@ Note, at the current radius setting, when the **sides** parameter reaches 50, th
 This is the generic interface which all the other polygon generation interfaces use to produce their final output. Its main parameter is an array, of **(x,y)** coordinates specifying the points to which lines will be drawn. The list of points does not have to resolve into closing the polygon to the first point in the list, the polygon interface will do that for you. (I happened to find it vary tedious to specify points to get simple geometric constructs. That is why I introduced polygon generator functions). The following generates a stylized letter 'M'. Points absconded from the web.
 
 ```javascript
-const output = path.join(__dirname, 'output/polygon.pdf');
+const output = path.join(__dirname, 'polygon.pdf');
 const recipe = new HummusRecipe('new', output);
 recipe
     .createPage('letter')
@@ -180,13 +180,13 @@ recipe
     .endPage()
     .endPDF();
 ``` 
-[[images/polygon.png|Polygon example]]
+[[images/polygon.png|Polygon Example]]
 
 ## Rectangle
 Ok, now we get to the boring box interface, also known as the rectangle. It requires an **(x,y)** position point which is the top-left corner of the rectangle. Then the **width** followed by the **height** parameters is all that is needed to finish defining the rectangle. (It may be boring, but a very necessary component in background highlighting of text boxes)
 
 ```javascript
-const output = path.join(__dirname, 'output/box.pdf');
+const output = path.join(__dirname, 'box.pdf');
 const recipe = new HummusRecipe('new', output);
 recipe
     .createPage('letter')
@@ -197,13 +197,12 @@ recipe
 ```
 
 [[images/rectangle.png|Rectangle Example]]
-
 ## Star
 
-The star interface also makes a regular polygon, except in the form of star shapes. It too uses the generic polygon interface to actually produce the final generated image. Being a regular polygon, it requires the **(x,y)** center point along with a radius parameter giving the distance to each star vertex/point. The next parameter is the number of **points** that are desired on the star. The minimum number of points allowed is 5. (This is the default value when the parameter is missing)
+The star interface also makes a regular polygon, except in the form of star shapes. It too uses the generic polygon interface to actually produce the final generated image. Being a regular polygon, it requires the **(x,y)** center point along with a **radius** parameter giving the distance to each star vertex/point. The next parameter is the number of **points** that are desired on the star. The minimum number of points allowed is 5. (This is the default value when the parameter is missing)
 
-```javascsript
-const output = path.join(__dirname, 'output/box.pdf');
+```javascript
+const output = path.join(__dirname, 'star.pdf');
 const recipe = new HummusRecipe('new', output);
 recipe
     .createPage('letter')
@@ -220,4 +219,4 @@ recipe
     .endPDF();
 ```
 
-[[images/stars/png|Star Examples]]
+[[images/stars.png|Star Examples]]
