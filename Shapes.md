@@ -330,6 +330,6 @@ recipe
 ```
 [[images/trianglePosition.png|Triangle Positioning]]
 
-There are two mor options, **flipX** and **flipY**, which allow the triangle to change its orientation through its positioning point. **FlipX** has the triangle provide a mirror image of itself around the x-axis, whereas **flipY** does the same around the y-axis.
+There are two more options, **flipX** and **flipY**, which allow the triangle to change its orientation through its positioning point. **FlipX** has the triangle provide a mirror image of itself around the x-axis positioning coordinate, whereas **flipY** does the same around the y-axis positioning coordinate.
 
 [[images/triangle-flip.png|Triangle Flip Options]]
