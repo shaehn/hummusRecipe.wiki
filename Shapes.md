@@ -1,15 +1,15 @@
 ## Available Shapes
 
 There are a variety of shapes available for drawing purposes. The generic shapes are:
-* arc
-* arrow
-* circle
-* ellipse
-* n_gon (N sided regular polygons)
-* polygon
-* rectangle
-* star
-* triangle
+* [arc](#arc)
+* [arrow](#arrow)
+* [circle](#circle)
+* [ellipse](#ellipse)
+* [n_gon](#n_gon) (N sided regular polygons)
+* [polygon](#polygon)
+* [rectangle](#rectangle)
+* [star](#star)
+* [triangle](#triangle)
 
 ## Arc
 
