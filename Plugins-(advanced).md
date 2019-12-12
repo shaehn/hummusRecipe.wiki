@@ -14,7 +14,7 @@ If an actual function is being registered as opposed to an anonymous callback co
 recipe.register(fooBar);
 ```
 
-To be able to chain calls together, the plugin has to return the value of 'this'.
+To be able to chain calls together, the plugin has to return the value of <u>**this**</u>.
 
 ## Pie Chart Plugin Example
 
@@ -280,3 +280,25 @@ function pie(x, y, radius, chart) {
 Putting it altogether resulted in the following pie chart.
 
 [[images/movies.png|Movie Pie Chart]]
+
+Then trying another set of data for student grades, I wanted to get a pie slice/sector to pop out away from the pie chart circle, so I added the concept of **offset** to the data entry object. Now with the new data and modifications to the existing **chart** data I was able to make another pie chart.
+
+
+```javascript
+const grades = [
+    {label: 'A', value: 4,  fill: '#c4861b' },
+    {label: 'B', value: 14, fill: '#1f750e' },
+    {label: 'C', value: 9,  fill: '#125878' },
+    {label: 'D', value: 2,  fill: 'red' , offset:true},
+];
+
+chart.data = grades;
+chart.sector.ray = false;
+chart.title.text = 'Student Grades';
+chart.title.color = "#000000";
+delete chart.title['underline'];
+chart.title.underline = {color: chart.title.color};
+recipe.pie(420, 400, 80, chart)
+```
+
+[[images/studentGrades.png|Student Grades]]
