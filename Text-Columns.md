@@ -62,3 +62,67 @@ recipe
 ```
 
 [[images/singlelayout.png|Multiple Text Columns, Single Layout]]
+
+### Text Overflow
+To deal with text overflow issues, the **text** interface has an _overflow_ option which is a property that refers to a user provided callback function, called and overflow notifier. The parameter to this function is called 'self' and is effectively the 'recipe' handle obtained from a 'new HummusRecipe' call. When the given text can no longer fit in the originally defined column layout, the notifier is called. The user can then take various actions depending on their need, say stopping text processing, continue text processing at a new position on the page, or on another page altogether. The following describes the return values the overflow notification program can provide to deal with the text overflow.
+
+So, when the return value of the overflow notifier is the boolean value _true_, the text processing will stop in its tracks, exiting the **text** interface. When the return value is an object containing a _layout_ property, it is used to indicate which layout should be used to finish text processing (So the value of _layout_ better be a layout identifier). The return value may also be an object containing a _column_ property, with a numeric value indicating the index of the current layout column to use (0 is column 1, 1 is column 2, etc.), or a two element array indicating a new x,y position for the current layout.
+
+Following are some sample text overflow handlers.
+
+```javascript
+// Halt text processing
+const stop = () => { return true; };
+
+// End current page, start new page, use 'page' layout on new page
+const nextPage = (self) => {
+    self.endPage();
+    self.createPage('letter');
+    return {layout: 'page'};
+};
+
+// Position current column layout to new position on page
+let x = 60;
+let y = 60;
+const nextRow = (self) => { 
+    y += 100;
+    return {column:[x,y]}
+};
+```
+Following shows code that uses the _overflow_ option to push text onto a following page.
+
+```javascript
+const HummusRecipe = require('hummus-recipe');
+const recipe = new HummusRecipe('new', 'overflow.pdf');
+const lorem = 'Lorem ipsum dolor sit amet, ...';  // Not all shown here for simplicity.
+
+// Text overflow handler
+const nextPage = (self) => {
+    self.endPage();
+    self.createPage('letter');
+    return {layout: 'newPage'};
+};
+
+let x = 72;
+let y = 52;
+
+recipe
+    .createPage('letter')
+    .layout(1, 100, 600, 300, 150, {columns:2, gap:10})
+    .layout('newPage', x, y+50, 500, 150, {columns: 3, gap: 10})
+    .text('... continuing onto\n   next page...', 420, 710, {color:'red'})
+    .text ('Starting on this page with this layout...', 101, 580, {color:'red'})
+    .text(lorem, 101, 600, {
+        layout:1, 
+        flow:false, 
+        overflow: nextPage,  // put overflow on following page
+        textBox:{padding: 2,
+            style:{width:.5}}})
+    .text('... finishing here with new layout', x, y, {color:'red'})
+    .endPage()
+    .endPDF();
+```
+
+Which produces the following:
+
+[[images/overflowHandling.png|Overflow Handling]]
