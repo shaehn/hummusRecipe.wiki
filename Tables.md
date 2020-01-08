@@ -22,6 +22,7 @@ recipe
     .endPage()
     .endPDF();
 ```
+
 [[images/simple-table.png|Simple Table]]
 
 As can be seen, the text is put into columnar form with no header nor cell or border lines. The column order follows that of the first _contents_ record property keys. Note that data in columns can be missing as can be seen in row 5, column 3, but since record one is used to determine what columns are to be produced, it better have all the properties it needs to produce the desired set of columns. The default column width for all the columns is 100 points.
@@ -137,7 +138,7 @@ recipe
 ### Column Customization
 Now its time to start moving away from the simple defaults of the **table** interface to get more control over the resulting format. The first option to help with this is called _columns_. The _columns_ option points to an array of objects which describe the attributes that are to be applied to an individual table column. These attributes are as follows:
 
-* **name** - its value is the name of the content data field to be associated to the column (**mandatory**).
+* **name** - supply the name of the associated content data field (**mandatory**).
 * **text** - is the text for the title to be applied to the column header (when header is exposed)
 * **width** - the width of the table column
 * **cell** - holds all the options that can be applied to a column table cell
