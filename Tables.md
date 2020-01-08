@@ -25,7 +25,7 @@ recipe
 
 [[images/simple-table.png|Simple Table]]
 
-As can be seen, the text is put into columnar form with no header nor cell or border lines. The column order follows that of the first _contents_ record property keys. Note that data in columns can be missing as can be seen in row 5, column 3, but since record one is used to determine what columns are to be produced, it better have all the properties it needs to produce the desired set of columns. The default column width for all the columns is 100 points.
+As can be seen, the text is put into columnar form without a header, and it lacks cell or border lines. The column order follows that of the first _contents_ record property keys. Note that data in columns can be missing as can be seen in row 5, column 3, but since record one is used to determine what columns are to be produced, it better have all the properties it needs to produce the desired set of columns. The default column width for all the columns is 100 points.
 
 ### Border
 To envision the formatted text to look more like a table, borders can be applied. The simplest form of the _border_ option is to set its value to the boolean _true_.
@@ -182,3 +182,129 @@ recipe
     .endPDF();
 ```
 [[images/table-customColumns.png|Table With Custom Columns]]
+
+#### Cell Renderering
+The most interesting _columns_ option in the bunch is _renderer_. It allows the user to customize individual cells in the column. The value of _renderer_ is a function which will be called with the arguments (text, data, columnId, row), where _text_ is the actual cell string value, _data_ holds the row object data, _columnId_ is the name of the column, and _row_ is the current row number. By passing the row data and cell identification information into the function, the user can choose to alter the characteristics of the cell based these values. Note that any characteristic that changes the text measurements may push the text outside of the cell. (Currently, cell dimensions are computed prior to rendering using the original text characteristics of the text in the cell)
+
+In the following example, data is read from a genealogy file containing the first name, last name, and gender of the individual. The intent of the program is to place a sorted list of names of the people into a table and visually identify the males from the females.
+
+```javascript
+const fs = require('fs');
+const HummusRecipe = require('hummus-recipe');
+
+function compare(a, b) {
+    // Use toUpperCase() to ignore character casing
+    const nameA = a.last_name.toUpperCase();
+    const nameB = b.last_name.toUpperCase();
+  
+    let comparison = 0;
+    if (nameA > nameB) {
+      comparison = 1;
+    } else if (nameA < nameB) {
+      comparison = -1;
+    }
+    return comparison;
+}
+
+function hilight (text, record, row) {
+    if (record.gender.toLowerCase() === 'female') {
+        return {color:'#ff1493'}
+    }
+}
+
+const recipe = new HummusRecipe('new', 'table-render.pdf');
+const peeps  = fs.readFileSync('people.json', 'utf8');
+const people = JSON.parse(peeps);
+
+const columns = [
+    { name: "first_name", width: 80, renderer: hilight },
+    { name: "last_name",  width: 80, renderer: hilight }
+];
+
+recipe
+    .createPage('letter')
+    .table(50, 52, people.sort(compare), {
+        columns: columns,
+        border:true, 
+        header:{cell:{textAlign:'left'}},
+        row:{size:10}
+    })
+    .endPage()
+    .endPDF();
+```
+[[images/table-render.png|Table With Custom Cell]]
+
+### Column Ordering
+As mentioned earlier, the ordering of the text columns in the table is automatically determined by the order of the object properties of the first data record. Another way to determine column ordering is with the _order_ option. Not only can column ordering be handled, the actual columns to display can also be controlled. Say there are 10 fields in the record data, but only 3 of them are desired to create the table, then simply specify only those fields in the order option. The fields may be specified as names in a comma separated string, or as an array of field names. The first field in the list of names represents the first column in the table. See example below in Table Overflow section.
+
+### Table Overflow
+When there is tons of data to put into a table, there is likely going to be too much that an individual table can hold and consequently a need for handling the data overflow. Thus, the reason for the _overflow_ option. The value of this option is a function to deal with the occurrence of the overflow. The user has the choice of halting the table filling process, choose a new place to continue the table on the current page, or to place the table on another page altogether. The overflow handler is called with (self, row) where _self_ is the recipe handle and _row_ is the row number at which the data would exceed the capacity of the table. To halt table filling operations the return value of the function should be set to the boolean _true_. To position the table at another spot, either on the current page, or the next page, the return value should be an object specifying a 'position' property with an array value constituting the x,y coordinates of the new table position. See the following example.
+
+```javascript
+const fs = require('fs');
+const HummusRecipe = require('hummus-recipe');
+
+function compare(a, b) { }        // see previous example
+function hilight (text, record, row) { }
+
+const recipe = new HummusRecipe('new', 'table-overflow.pdf');
+const peeps  = fs.readFileSync('people.json', 'utf8');
+const people = JSON.parse(peeps);
+
+const columns = [
+    { name: "first_name", width: 80, renderer: hilight },
+    { name: "last_name",  width: 80, renderer: hilight }
+];
+
+const newPage = (self, row) => {
+    self.endPage();
+    self.createPage('letter');
+    return {position: [30,52]};
+};
+
+let nextTable = 30;
+const samePage = (self, row) => {
+    nextTable += 170;
+    if (nextTable > 500) {
+        return true;
+    }
+    return {position: [nextTable,302]};
+};
+
+let x = 50;
+let y = 52;
+recipe
+    .createPage('letter')
+    .chroma('black', '#000000');
+    .text('Tables showing new position when "overflow" encountered.',
+       80, y+200, {color:'black'})
+    .text('Note data driven property (color) assignment', 
+       130, y+220, {size:12, color:'black'} )
+
+    .table(x-20, y+250, people.sort(compare), {
+        columns: columns,
+        border:true, 
+        header:{cell:{textAlign:'left'}},
+        row:{size:10},
+        overflow: samePage,
+        order: "first_name,last_name"
+    })
+    .endPage()
+    .createPage('letter')
+    .text('Table continued onto subsequent pages (overflow encountered)',
+       x,y-30, {color:'black'})
+    
+    .table(x-20, y, people.sort(compare), {
+        columns: columns,
+        border:true, 
+        header:true,
+        row:{size:10},
+        overflow: newPage,
+        order: "first_name,last_name,email"
+    })
+    .endPage()
+    .endPDF();
+```
+[[images/table-overflow1.png|Table Overflow, Reposition on same page]]
+[[images/table-overflow2.png|Table Overflow, Place on new page]]
+[[images/table-overflow3.png|Table Overflow, Place on new page]]
