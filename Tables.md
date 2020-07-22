@@ -110,6 +110,8 @@ recipe
 ```
 [[images/simple-tableWithCustomHeader.png|Simple Table With Custom Header]]
 
+There is on more _header_ option called _alignToColumn_ which is discussed below in the **Column Customization** section.
+
 ### Row
 The _row_ option gives the user the ability to specify text properties that can be applied to all the cells in a table row. Its 2 important properties are _cell_ and _nth_. The _cell_ property is used to apply text properties to the individual rows, the same as the _cell_ property used in the _header_ option. The _nth_ option can take on 2 values; 'even' or 'odd'. When the _nth_ is used, then the row _cell_ properties are only applied to the even rows or the odd rows, dependent on the value of _nth_.
 
@@ -142,6 +144,7 @@ Now its time to start moving away from the simple defaults of the **table** inte
 * **text** - is the text for the title to be applied to the column header (when header is exposed)
 * **width** - the width of the table column
 * **cell** - holds all the options that can be applied to a column table cell
+* **hcell** - holds all the options that can be used to override general header cell options
 * **color** - text color used in the column
 * **opacity** - column text opacity
 * **font** - column font
@@ -182,6 +185,8 @@ recipe
     .endPDF();
 ```
 [[images/table-customColumns.png|Table With Custom Columns]]
+
+It is possible to set up each column with its own text alignment using the _cell_ option. If you desire to have the header text of the column to mimic the same alignment as the column data, set the _header_ boolean option called _alignToData_ to _true_ to force that behavior. (If there is no explicit column alignment given, the alignment for the header cell will default to what is supplied by the _header_ option.) Note, the _hcell_ option is the final arbiter of deciding what options should be applied to the column's header cell.
 
 #### Cell Renderering
 The most interesting _columns_ option in the bunch is _renderer_. It allows the user to customize individual cells in the column. The value of _renderer_ is a function which will be called with the arguments (text, data, columnId, row), where _text_ is the actual cell string value, _data_ holds the row object data, _columnId_ is the name of the column, and _row_ is the current row number. By passing the row data and cell identification information into the function, the user can choose to alter the characteristics of the cell based these values. Note that any characteristic that changes the text measurements may push the text outside of the cell. (Currently, cell dimensions are computed prior to rendering using the original text characteristics of the text in the cell)
